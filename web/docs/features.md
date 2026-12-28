@@ -13,6 +13,7 @@ This file describes what the app does today. It is the reference for changes: a 
 - On reopening, the album that was playing (track and position) and Up next are restored, paused.
 - With no saved library, start-up shows only the source picker, then a progress view until the library is loaded.
 - The source picker lists only "Folder on this device" unless a Google Drive or Spotify ID has been entered in Settings.
+- Below the source buttons, one line says files are not sent anywhere. Browsers word the folder permission as an upload or a copy, so the start screen says plainly that nothing leaves the browser.
 - Tags and covers are cached. Files with the same path, size and modification time are not read again (300 albums: about 3 s → 0.4 s).
 - If read permission for the previous folder is still granted, it is read directly. If it has lapsed (Chrome's default), the shelves and room are drawn from the cache without returning to the start screen.
   - The browser asks for permission on the first play or on Rescan. Once granted, the folder is rescanned, cached albums are replaced with real ones and the pressed album plays.

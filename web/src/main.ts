@@ -622,6 +622,7 @@ function setState(state: AppState, note = "") {
           ${driveConfig() ? `<button class="btn" id="s-drive">${t("Google Drive から")}</button>` : ""}
           ${spotifyConfigured() ? `<button class="btn" id="s-spotify">${t("Spotify から")}</button>` : ""}
         </div>
+        <p class="start-note">${t("ファイルは外に送られません")}</p>
 `}
   </div>`;
   $("#s-open")?.addEventListener("click", openFolder);

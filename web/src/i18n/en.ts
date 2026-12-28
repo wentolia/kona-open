@@ -1210,5 +1210,6 @@ const T: Record<string, string> = {
   "アプリとしてインストール": "Install app",
   "共有ボタンから「ホーム画面に追加」を選ぶと、アプリとして開けます": "Tap Share, then “Add to Home Screen” to open Kona as an app",
   "メニューバーの「ファイル」から「Dockに追加」を選ぶと、アプリとして開けます": "In the menu bar, choose File → “Add to Dock” to open Kona as an app",
+  "ファイルは外に送られません": "Your files are not sent anywhere",
 };
 export default T;
