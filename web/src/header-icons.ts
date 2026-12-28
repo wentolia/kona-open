@@ -57,6 +57,15 @@ const open = () => `
   ${poly(OCHRE.hi, [[2, 15], [30, 15], [28.5, 27], [3.5, 27]])}${poly(OCHRE.mid, [[30, 15], [28.5, 27], [3.5, 27]])}
   ${poly(OCHRE.deep, [[3.5, 27], [28.5, 27], [28.4, 28], [3.6, 28]])}`;
 
+/** アプリとして入れる: 下向きの矢印が、木の受け皿に入る */
+const install = () => `
+  ${poly(SAGE.hi, [[13, 3], [16, 3], [16, 14], [13, 14]])}${poly(SAGE.lo, [[16, 3], [19, 3], [19, 14], [16, 14]])}
+  ${poly(SAGE.hi, [[7.5, 13], [16, 13], [16, 22.5]])}${poly(SAGE.lo, [[16, 13], [24.5, 13], [16, 22.5]])}
+  ${poly(SAGE.deep, [[7.5, 13], [24.5, 13], [24, 14.2], [8, 14.2]])}
+  ${poly(WOOD.hi, [[3, 20], [6, 20], [6, 25], [26, 25], [26, 20], [29, 20], [29, 28], [3, 28]])}
+  ${poly(WOOD.lo, [[6, 25], [26, 25], [26, 20], [29, 20], [29, 28], [3, 28]])}
+  ${poly(WOOD.deep, [[3, 28], [29, 28], [28.5, 29.5], [3.5, 29.5]])}`;
+
 /** スマホのメニュー: 小石が 3 つ */
 const more = () => [ [6.5, OCHRE], [16, ROSE], [25.5, SAGE] ].map(([x, p]) => puff(p as typeof SAGE, ngon(x as number, 16, 4.4, 6), [(x as number) - 1, 15])).join("");
 
@@ -68,7 +77,7 @@ export const logo = () => `<g transform="translate(16 16) scale(.31) translate(-
   ${poly(AMBER.hi, [[46, 28], [62, 34], [28, 94]])}${poly(AMBER.mid, [[62, 34], [52, 94], [28, 94]])}
   ${poly(AMBER.lo, [[62, 34], [78, 28], [82, 94], [52, 94]])}${poly(AMBER.deep, [[28, 94], [10, 84], [12, 72], [30, 86]])}</g>`;
 
-export const HEADER_ICON = { home, library, settings, pip, invite, open, more, logo };
+export const HEADER_ICON = { home, library, settings, pip, invite, open, install, more, logo };
 export type HeaderIcon = keyof typeof HEADER_ICON;
 
 export const headerIcon = (k: HeaderIcon) =>

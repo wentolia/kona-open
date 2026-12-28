@@ -131,6 +131,8 @@ This file describes what the app does today. It is the reference for changes: a 
 
 - Picture-in-picture: a small always-on-top player (Document Picture-in-Picture; Chrome and Edge 116+; hidden elsewhere). It can open automatically when the tab is left during playback, if the browser allows it.
 - Kona installs as an app from Chrome or Edge and can be pinned to the taskbar, Start or Dock.
+  - Until it is installed, the header shows Install (on phones, an item in "…"). In Chrome and Edge it opens the browser's install prompt; if the prompt is dismissed, the button stays hidden until the browser offers it again. In Safari on iPhone, iPad and Mac, which have no prompt, it shows the steps (Share → Add to Home Screen, or File → Add to Dock).
+  - It is hidden when Kona runs as an installed app, right after installing, and when opened from a file.
 - The window title is "Track — Artist · Kona".
 - The OS media controls (media keys, Windows media panel, macOS Control Centre, phone lock screen) show title, cover and progress and support play/pause, previous/next, seek and ±10 s.
 - The service worker keeps the app shell for offline start. Music is read from the folder as usual.

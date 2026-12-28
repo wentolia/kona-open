@@ -252,6 +252,8 @@ body.arranging, body.arranging * { cursor: grabbing !important; user-select: non
 .pop-menu button[aria-checked="true"] b::after { content: " ✓"; color: var(--accent); }
 .pop-menu button[disabled] { opacity: .45; cursor: default; }
 .pop-menu b { font-weight: 500; font-size: 13px; }
+.install-guide { max-width: 280px; padding: var(--inset-card); }
+.install-guide p { margin: 0; font-size: 13px; line-height: 1.6; }
 .pop-menu hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-1) var(--sp-1h); }
 .pop-menu span { font-size: 11px; color: var(--muted); }
 /* 「フォルダ」のメニュー: 読んでいるフォルダの一覧（× で外す） */

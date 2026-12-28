@@ -7,6 +7,7 @@ import "./mobile.css";
 import "./header.css";
 import { headerIcon } from "./header-icons";
 import { openParty, partySupported } from "./party";
+import { install, installWay } from "./install";
 import { type Album, enrichTracks } from "./library";
 import type { Player } from "./player";
 import { stat } from "./store";
@@ -273,6 +274,7 @@ function openMenu(anchor: HTMLElement) {
     <button role="menuitem" data-act="local">${t("この端末のフォルダを開く")}</button>
     ${ctx.driveConfigured() ? `<button role="menuitem" data-act="drive">${t("Google Drive から開く")}${ctx.driveName() ? `<span>${esc(ctx.driveName()!)}</span>` : ""}</button>` : ""}
     ${partySupported() ? `<button role="menuitem" data-act="party">${t("リスニングパーティー")}<span>${t("流している音をいっしょに聴く")}</span></button>` : ""}
+    ${installWay() ? `<button role="menuitem" data-act="install">${t("アプリとしてインストール")}</button>` : ""}
     <button role="menuitem" data-act="settings">${t("設定")}</button>
     <button role="menuitem" data-act="pc">${t("PC 向けの画面にする")}</button>`;
   document.body.append(el);
@@ -283,6 +285,7 @@ function openMenu(anchor: HTMLElement) {
     el.remove();
     if (act === "local" || act === "drive") ctx.openSource(act);
     if (act === "party") openParty();
+    if (act === "install") void install(anchor);
     if (act === "settings") location.hash = "#settings";
     if (act === "pc") { try { localStorage.setItem(FORCE_KEY, "0"); } catch { /* ignore */ } location.search = "?mobile=0"; }
   };
