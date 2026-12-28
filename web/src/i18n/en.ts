@@ -1207,5 +1207,8 @@ const T: Record<string, string> = {
   "{0} で同じ Wi-Fi の相手とつながらないとき": "If you can't connect on the same Wi-Fi with {0}",
   "「{0}」を聴いていたとき": "while listening to “{0}”",
   "あと {0} 分聴くと「{1}」が届きます": "“{1}” arrives after {0} more minutes",
+  "アプリとしてインストール": "Install app",
+  "共有ボタンから「ホーム画面に追加」を選ぶと、アプリとして開けます": "Tap Share, then “Add to Home Screen” to open Kona as an app",
+  "メニューバーの「ファイル」から「Dockに追加」を選ぶと、アプリとして開けます": "In the menu bar, choose File → “Add to Dock” to open Kona as an app",
 };
 export default T;

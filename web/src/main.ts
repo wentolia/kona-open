@@ -29,6 +29,7 @@ import { initShelfMarks } from "./shelf-marks";
 import "./room-light.css";
 import "./header.css";
 import { paintHeaderIcons, headerIcon } from "./header-icons";
+import { install, installWay, onInstallChange } from "./install";
 import { presentTick, seedPresents, catCap, achieve, ownedAccs, ACHIEVEMENTS } from "./presents";
 import { mountPresents } from "./presents-ui";
 import { mountThings, placedThings, placedAll, toggleThing, setThing, THING_OF_MODULE } from "./room-things";
@@ -280,6 +281,10 @@ addEventListener("keydown", e => { if (e.key === "Escape") closeSourceMenu(); })
 // リスニングパーティーの入口: ヘッダーの「招待」
 $<HTMLButtonElement>("#invite").hidden = !partySupported();
 $("#invite").addEventListener("click", () => openParty());
+// アプリとして入れる: まだ入れていなくて、このブラウザで入れられるときだけ出す
+const syncInstall = () => { $<HTMLButtonElement>("#install").hidden = !installWay(); };
+syncInstall(); onInstallChange(syncInstall);
+$("#install").addEventListener("click", e => { void install(e.currentTarget as HTMLElement); });
 $("#open").addEventListener("click", e => document.getElementById("source-menu") ? closeSourceMenu() : openSourceMenu(e.currentTarget as HTMLElement));
 
 // フォルダを画面に落としても開ける（ハンドルが取れるブラウザでは、次回もそのまま開ける）
